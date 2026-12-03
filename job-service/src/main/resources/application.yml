@@ -1,0 +1,35 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: job-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobs}
+    username: ${DB_USER:bioinfo}
+    password: ${DB_PASSWORD:bioinfo}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  mvc:
+    async:
+      request-timeout: -1
+
+app:
+  scripts-dir: ${SCRIPTS_DIR:r-scripts}
+  file-service-url: ${FILE_SERVICE_URL:http://localhost:8082}
+  max-experiment-runs: ${MAX_EXPERIMENT_RUNS:50}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
