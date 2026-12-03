@@ -6,17 +6,88 @@
 
 ## Архитектура
 
+### Компоненты
+
+```mermaid
+flowchart TB
+    user(["Пользователь в браузере"])
+    fe["<b>frontend</b><br/>nginx + TypeScript"]
+    gw["<b>api-gateway</b><br/>Spring Cloud Gateway · JWT → X-User-Id"]
+
+    subgraph services ["Spring Boot сервисы"]
+        direction LR
+        us["<b>user-service</b><br/>регистрация, вход, профиль"]
+        fs["<b>file-service</b><br/>датасеты, индекс FASTA"]
+        js["<b>job-service</b><br/>каталог задач, запуски,<br/>эксперименты, SSE"]
+    end
+
+    subgraph storage ["Хранилища"]
+        direction LR
+        pgu[("PostgreSQL<br/>users")]
+        pgf[("PostgreSQL<br/>files")]
+        s3[("RustFS S3<br/>файлы датасетов")]
+        pgj[("PostgreSQL<br/>jobs")]
+    end
+
+    subgraph execution ["Выполнение R"]
+        direction LR
+        mq[("RabbitMQ<br/>bioinfo.jobs")]
+        ex["<b>r-executor × N</b><br/>Java + Rscript, кэш датасетов"]
+        rs[["r-scripts<br/>manifest.json + algorithm.R"]]
+    end
+
+    user --> fe
+    fe -->|"/api/*"| gw
+    gw --> us & fs & js
+    js -.->|"SSE: статусы"| gw
+    js -->|"/internal/datasets"| fs
+    us --> pgu
+    fs --> pgf & s3
+    js --> pgj
+    js -->|"job.requested"| mq
+    mq -->|"job.status"| js
+    mq <-->|"запрос / статус"| ex
+    ex -->|"Rscript"| rs
+    ex -->|"скачивание"| s3
+
+    classDef infra fill:#eef4f3,stroke:#155e63,color:#10292b
+    classDef svc fill:#ffffff,stroke:#155e63,stroke-width:1.5px,color:#10292b
+    classDef r fill:#fff6e5,stroke:#c7841b,color:#5a3a06
+    class pgu,pgf,pgj,s3,mq infra
+    class fe,gw,us,fs,js svc
+    class ex,rs r
 ```
-Browser ──▶ frontend (nginx, TS) ──▶ api-gateway (JWT) ─┬─▶ user-service ──▶ PostgreSQL (users)
-                                                        ├─▶ file-service ──▶ PostgreSQL (files) + S3 (RustFS)
-                                                        └─▶ job-service  ──▶ PostgreSQL (jobs)
-                                                                 │  ▲
-                                                     job.requested │  │ job.status
-                                                                 ▼  │
-                                                              RabbitMQ
-                                                                 │  ▲
-                                                                 ▼  │
-                                                     r-executor (Java + R) ──▶ S3 (датасеты)
+
+### Жизненный цикл запуска
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as Браузер
+    participant G as api-gateway
+    participant J as job-service
+    participant F as file-service
+    participant Q as RabbitMQ
+    participant E as r-executor
+    participant S as S3
+
+    B->>G: POST /api/jobs {taskId, params}
+    G->>J: запрос + X-User-Id
+    J->>F: GET /internal/datasets/{id}
+    F-->>J: DatasetRef (objectKey, sha256)
+    J->>J: валидация по manifest.json, запись QUEUED
+    J-->>B: 202 Accepted {jobId}
+    J-)Q: JobRequest (после коммита транзакции)
+    Q-)E: JobRequest
+    E-)Q: RUNNING
+    E->>S: скачать датасет, если его нет в кэше
+    E->>E: Rscript entrypoint.R lab-dir params.json out-dir
+    E-)Q: SUCCEEDED + result.json или FAILED + текст ошибки
+    Q-)J: JobStatusEvent
+    J-)B: SSE event job
+    B->>G: GET /api/jobs/{jobId}
+    G->>J: запрос результата
+    J-->>B: params + result, визуализация
 ```
 
 | Модуль | Назначение |
