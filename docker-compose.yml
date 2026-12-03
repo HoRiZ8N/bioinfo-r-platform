@@ -1,0 +1,154 @@
+name: bioinfo
+
+x-java-env: &java-env
+  JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-of-at-least-32-bytes}
+  DB_USER: bioinfo
+  DB_PASSWORD: ${POSTGRES_PASSWORD:-bioinfo}
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USER: bioinfo
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-bioinfo}
+  S3_ENDPOINT: http://object-storage:9000
+  S3_ACCESS_KEY: bioinfo
+  S3_SECRET_KEY: ${S3_SECRET_KEY:-bioinfo-secret}
+  S3_BUCKET: bioinfo
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bioinfo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bioinfo}
+      POSTGRES_DB: bioinfo
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U bioinfo -d jobs"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: bioinfo
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-bioinfo}
+    ports:
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  object-storage:
+    image: rustfs/rustfs:1.0.7
+    environment:
+      RUSTFS_ACCESS_KEY: bioinfo
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-bioinfo-secret}
+    ports:
+      - "9001:9001"
+    volumes:
+      - object-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    environment:
+      <<: *java-env
+      DB_URL: jdbc:postgresql://postgres:5432/users
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  file-service:
+    build:
+      context: .
+      dockerfile: file-service/Dockerfile
+    environment:
+      <<: *java-env
+      DB_URL: jdbc:postgresql://postgres:5432/files
+      SEED_DIR: /seed
+    volumes:
+      - ./datasets:/seed:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      object-storage:
+        condition: service_healthy
+    restart: unless-stopped
+
+  job-service:
+    build:
+      context: .
+      dockerfile: job-service/Dockerfile
+    environment:
+      <<: *java-env
+      DB_URL: jdbc:postgresql://postgres:5432/jobs
+      FILE_SERVICE_URL: http://file-service:8082
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  r-executor:
+    build:
+      context: .
+      dockerfile: r-executor/Dockerfile
+    environment:
+      <<: *java-env
+      EXECUTOR_CONCURRENCY: ${EXECUTOR_CONCURRENCY:-2}
+    volumes:
+      - executor-cache:/var/lib/r-executor/cache
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      object-storage:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2g
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    environment:
+      <<: *java-env
+      USER_SERVICE_URL: http://user-service:8081
+      FILE_SERVICE_URL: http://file-service:8082
+      JOB_SERVICE_URL: http://job-service:8083
+    depends_on:
+      - user-service
+      - file-service
+      - job-service
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: frontend
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - api-gateway
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  object-data:
+  executor-cache:
