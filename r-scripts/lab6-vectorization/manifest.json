@@ -1,0 +1,29 @@
+{
+  "id": "lab6-vectorization",
+  "order": 6,
+  "title": "Векторизация нуклеотидных последовательностей",
+  "summary": "Корреляционные факторы пар нуклеотидов и энтропийные характеристики последовательностей из FASTA",
+  "timeoutSec": 300,
+  "params": [
+    {"name": "fasta", "label": "FASTA-файл", "type": "dataset", "datasetKind": "FASTA", "required": true},
+    {"name": "ids", "label": "Идентификаторы последовательностей", "type": "idList", "required": true, "hint": "Через запятую или с новой строки", "suggestFrom": "fasta"},
+    {"name": "blockLength", "label": "Длина блока l", "type": "integer", "min": 1, "max": 1000, "default": 10, "required": true},
+    {"name": "thetaPairs", "label": "Корреляционные факторы", "type": "multiselect", "options": ["AT", "AG", "AC", "TG", "TC", "GC"], "default": ["AT", "AG"], "required": true},
+    {"name": "alphabets", "label": "Энтропийные признаки", "type": "multiselect", "options": ["RY", "MK", "WS"], "optionLabels": {"RY": "hRR, hRY, hYR, hYY", "MK": "hMM, hMK, hKM, hKK", "WS": "hWW, hWS, hSW, hSS"}, "default": ["RY"], "required": true}
+  ],
+  "sweepable": ["blockLength"],
+  "presets": [
+    {"variant": 1, "values": {"thetaPairs": ["AT", "AG"], "alphabets": ["RY"], "blockLength": 10, "ids": "XR_924073.3, XR_001754029.1, NR_146290.1, XR_001755492.1, XR_930740.3"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 2, "values": {"thetaPairs": ["AC", "TG"], "alphabets": ["MK"], "blockLength": 10, "ids": "XR_002958148.1, XR_940652.3, NR_024441.1, XR_948965.1, XR_933679.3"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 3, "values": {"thetaPairs": ["TC", "GC"], "alphabets": ["WS"], "blockLength": 10, "ids": "XR_940337.1, XR_001756041.1, NR_028443.1, XR_926886.2, XR_001747352.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 4, "values": {"thetaPairs": ["AT", "AG"], "alphabets": ["RY"], "blockLength": 10, "ids": "XR_001753435.1, NR_045114.1, XR_001750705.1, XR_943776.2, XR_001749033.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 5, "values": {"thetaPairs": ["AC", "TG"], "alphabets": ["MK"], "blockLength": 10, "ids": "XR_930709.2, XR_001749946.1, XR_938356.2, XR_001739740.1, NR_034081.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 6, "values": {"thetaPairs": ["TC", "GC"], "alphabets": ["WS"], "blockLength": 10, "ids": "XR_002958148.1, XR_945017.2, XR_950158.2, XR_001752145.2, XR_430184.3"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 7, "values": {"thetaPairs": ["AT", "AG"], "alphabets": ["RY"], "blockLength": 10, "ids": "XR_924073.3, XR_001754029.1, NR_146290.1, XR_001755492.1, XR_930740.3"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 8, "values": {"thetaPairs": ["AC", "TG"], "alphabets": ["MK"], "blockLength": 10, "ids": "XR_001739120.1, XR_934258.2, XR_937716.3, XR_931732.2, XR_001740604.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 9, "values": {"thetaPairs": ["TC", "GC"], "alphabets": ["WS"], "blockLength": 10, "ids": "NR_120510.1, XR_939766.2, XR_001739851.2, XR_949280.2, XR_001737950.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 10, "values": {"thetaPairs": ["AT", "AG"], "alphabets": ["RY"], "blockLength": 10, "ids": "XR_934331.2, NR_125934.1, XR_001744943.2, NR_146297.1, XR_002958113.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 11, "values": {"thetaPairs": ["AC", "TG"], "alphabets": ["MK"], "blockLength": 10, "ids": "XR_941333.1, XR_001756065.1, XR_001738090.1, XR_929580.3, XR_001738404.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}},
+    {"variant": 12, "values": {"thetaPairs": ["TC", "GC"], "alphabets": ["WS"], "blockLength": 10, "ids": "XR_001739198.1, XR_922168.3, NR_131984.1, XR_001737881.1, XR_001756055.1"}, "datasets": {"fasta": "NCBI_RefSeq_release_109_lncRNAs.fasta"}}
+  ]
+}

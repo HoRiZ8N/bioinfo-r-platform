@@ -1,0 +1,28 @@
+{
+  "id": "lab2-pollution",
+  "order": 2,
+  "title": "Предварительный анализ больших наборов данных",
+  "summary": "Среднее значение уровня загрязнения и подсчёт полных наблюдений по данным мониторинга specdata",
+  "timeoutSec": 180,
+  "params": [
+    {"name": "specdata", "label": "Набор данных specdata (zip с CSV)", "type": "dataset", "datasetKind": "ARCHIVE", "required": true},
+    {"name": "pollutant", "label": "Загрязнитель", "type": "select", "options": ["sulfate", "nitrate"], "default": "sulfate", "required": true},
+    {"name": "meanIds", "label": "Источники для среднего (задание 1)", "type": "idList", "default": "1:10", "required": true, "hint": "Диапазоны и списки: 1:49 или 2, 4, 8"},
+    {"name": "completeIds", "label": "Источники для полных наблюдений (задание 2)", "type": "idList", "default": "9, 11, 15, 17, 19", "required": true}
+  ],
+  "sweepable": [],
+  "presets": [
+    {"variant": 1, "values": {"meanIds": "1:49", "pollutant": "nitrate", "completeIds": "2, 4, 8, 10, 12"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 2, "values": {"meanIds": "50:99", "pollutant": "sulfate", "completeIds": "3, 5, 9, 11, 13"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 3, "values": {"meanIds": "99:149", "pollutant": "nitrate", "completeIds": "4, 6, 10, 13, 14"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 4, "values": {"meanIds": "150:199", "pollutant": "sulfate", "completeIds": "5, 7, 11, 13, 15"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 5, "values": {"meanIds": "200:249", "pollutant": "nitrate", "completeIds": "6, 8, 12, 14, 16"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 6, "values": {"meanIds": "250:299", "pollutant": "sulfate", "completeIds": "7, 9, 13, 15, 17"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 7, "values": {"meanIds": "300:322", "pollutant": "nitrate", "completeIds": "8, 10, 14, 16, 18"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 8, "values": {"meanIds": "20:70", "pollutant": "sulfate", "completeIds": "9, 11, 15, 17, 19"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 9, "values": {"meanIds": "120:170", "pollutant": "nitrate", "completeIds": "10, 12, 16, 18, 20"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 10, "values": {"meanIds": "140:190", "pollutant": "sulfate", "completeIds": "11, 13, 17, 19, 21"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 11, "values": {"meanIds": "220:270", "pollutant": "nitrate", "completeIds": "12, 14, 18, 20, 22"}, "datasets": {"specdata": "specdata.zip"}},
+    {"variant": 12, "values": {"meanIds": "240:290", "pollutant": "sulfate", "completeIds": "13, 14, 18, 20, 22"}, "datasets": {"specdata": "specdata.zip"}}
+  ]
+}

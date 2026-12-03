@@ -1,0 +1,31 @@
+{
+  "id": "lab5-smith-waterman",
+  "order": 5,
+  "title": "Локальное выравнивание. Алгоритм Смита–Уотермана",
+  "summary": "Локальное выравнивание запроса и референса с расчётом мер значимости выравнивания",
+  "timeoutSec": 120,
+  "requireOneOf": [["data"], ["query", "reference"]],
+  "params": [
+    {"name": "data", "label": "Файл данных (две последовательности)", "type": "dataset", "datasetKind": "TEXT", "required": false, "hint": "Если файл выбран, поля запроса и референса игнорируются"},
+    {"name": "query", "label": "Запрос (query)", "type": "dna", "required": false, "default": "ACTTGTGAA"},
+    {"name": "reference", "label": "Референс (reference)", "type": "dna", "required": false, "default": "ACAGTCGCAACTGTGAAAACTAGT"},
+    {"name": "match", "label": "Балл за совпадение", "type": "number", "default": 1, "required": true},
+    {"name": "mismatch", "label": "Штраф за несовпадение", "type": "number", "default": -1, "required": true},
+    {"name": "gap", "label": "Штраф за пропуск (gap)", "type": "number", "default": -1, "required": true}
+  ],
+  "sweepable": ["match", "mismatch", "gap"],
+  "presets": [
+    {"variant": 1, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data1.txt"}},
+    {"variant": 2, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data2.txt"}},
+    {"variant": 3, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data3.txt"}},
+    {"variant": 4, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data4.txt"}},
+    {"variant": 5, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data5.txt"}},
+    {"variant": 6, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data6.txt"}},
+    {"variant": 7, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data7.txt"}},
+    {"variant": 8, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data8.txt"}},
+    {"variant": 9, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data9.txt"}},
+    {"variant": 10, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data10.txt"}},
+    {"variant": 11, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data11.txt"}},
+    {"variant": 12, "values": {"match": 1, "mismatch": -1, "gap": -1}, "datasets": {"data": "data12.txt"}}
+  ]
+}

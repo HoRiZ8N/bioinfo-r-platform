@@ -1,0 +1,29 @@
+{
+  "id": "lab4-needleman-wunsch",
+  "order": 4,
+  "title": "Глобальное выравнивание. Алгоритм Нидлмана–Вунша",
+  "summary": "Глобальное выравнивание пары нуклеотидных последовательностей методом динамического программирования",
+  "timeoutSec": 60,
+  "params": [
+    {"name": "seq1", "label": "ДНК-последовательность 1", "type": "dna", "required": true, "default": "GAATTC"},
+    {"name": "seq2", "label": "ДНК-последовательность 2", "type": "dna", "required": true, "default": "GATTA"},
+    {"name": "match", "label": "Счёт за совпадение", "type": "number", "default": 1, "required": true},
+    {"name": "mismatch", "label": "Штраф за несовпадение", "type": "number", "default": -1, "required": true},
+    {"name": "gap", "label": "Штраф за удаление (gap)", "type": "number", "default": -1, "required": true}
+  ],
+  "sweepable": ["match", "mismatch", "gap"],
+  "presets": [
+    {"variant": 1, "values": {"seq1": "AAATGACC", "seq2": "AAAAAATGACCA", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 2, "values": {"seq1": "CCCTATATA", "seq2": "TACCCTATATACC", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 3, "values": {"seq1": "TAAATCTGCC", "seq2": "TATAAATCTGCCCC", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 4, "values": {"seq1": "TTATATAT", "seq2": "CTTAATATA", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 5, "values": {"seq1": "CACTGAA", "seq2": "CCACTTTGAAA", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 6, "values": {"seq1": "CTGAATAA", "seq2": "CCTGAAATAAC", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 7, "values": {"seq1": "TTACGCGT", "seq2": "TTTAGCGTA", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 8, "values": {"seq1": "ATCGCGTTT", "seq2": "CATCGCCCGTTTA", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 9, "values": {"seq1": "CCGTTATT", "seq2": "CGGCCTCAAT", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 10, "values": {"seq1": "GCGTTGTT", "seq2": "CGGCGTGGATT", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 11, "values": {"seq1": "TTATTAAAT", "seq2": "CTGCCATAT", "match": 1, "mismatch": -1, "gap": -1}},
+    {"variant": 12, "values": {"seq1": "TACCATACC", "seq2": "CCCTATATA", "match": 1, "mismatch": -1, "gap": -1}}
+  ]
+}

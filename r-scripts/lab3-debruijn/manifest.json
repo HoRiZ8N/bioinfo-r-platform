@@ -1,0 +1,26 @@
+{
+  "id": "lab3-debruijn",
+  "order": 3,
+  "title": "Сборка генома de novo. Графы де Брюйна",
+  "summary": "Разбиение прочтений на k-меры, построение графа де Брюйна, поиск эйлерова пути и сборка генома",
+  "timeoutSec": 60,
+  "params": [
+    {"name": "reads", "label": "Прочтения (по одному в строке)", "type": "stringList", "required": true, "default": ["GCCACCG", "TGAGGCC", "AGGCCAC", "CCACCGC", "GAGGCCA", "GGCCACC", "ACCGCGA"]},
+    {"name": "k", "label": "Размер k-мера", "type": "integer", "min": 2, "max": 50, "default": 5, "required": true}
+  ],
+  "sweepable": ["k"],
+  "presets": [
+    {"variant": 1, "values": {"k": 5, "reads": ["GCCACCG", "TGAGGCC", "AGGCCAC", "CCACCGC", "GAGGCCA", "GGCCACC", "ACCGCGA"]}},
+    {"variant": 2, "values": {"k": 7, "reads": ["CTACCGTCT", "ACCGTCTGA", "CGCTACCGT", "GCTACCGTC", "GTCTGAAGA", "TACCGTCTG", "TCTGAAGAA"]}},
+    {"variant": 3, "values": {"k": 5, "reads": ["AATGCACC", "GCACCCGC", "GAATGCAC", "ATGCACCC", "TGCACCCG", "CCGCGAAT", "GCGAATGC", "CCCGCGAA"]}},
+    {"variant": 4, "values": {"k": 5, "reads": ["CTCAACG", "AACTCAA", "TCAACGT", "ACTCAAC", "AACGTAA", "CGTAACT"]}},
+    {"variant": 5, "values": {"k": 7, "reads": ["CTACCGGC", "ACCGGCGC", "CGACTACC", "TACCGGCG", "GACTACCG", "ACTACCGG"]}},
+    {"variant": 6, "values": {"k": 7, "reads": ["AGAAGGCGC", "TGAGAAGGC", "AGGCGCATG", "GTGAGAAGG", "GAGAAGGCG", "GAAGGCGCA"]}},
+    {"variant": 7, "values": {"k": 6, "reads": ["TATCCGC", "ATATCCG", "TCCGCAA", "ATCCGCA", "CAAATAT", "CGCAAAT", "AAATATC"]}},
+    {"variant": 8, "values": {"k": 5, "reads": ["GACGCCC", "CGACGCC", "ACGCCCT", "CGCCCTT", "CCCTTCG"]}},
+    {"variant": 9, "values": {"k": 7, "reads": ["TGCTCATAG", "GCTCATAGA", "CCTGCTCAT", "GACCTGCTC", "ACCTGCTCA", "TAGAGACCT", "ATAGAGACC", "GAGACCTGC", "TCATAGAGA"]}},
+    {"variant": 10, "values": {"k": 5, "reads": ["CCAAGGT", "CCCAAGG", "CAAGGTG", "AAGGTGA", "GTGACCC", "GGTGACC", "GACCCAA"]}},
+    {"variant": 11, "values": {"k": 7, "reads": ["CCCGAGGGGC", "AGGGGCCGAT", "GCCCGAGGGG", "GAGGGGCCGA"]}},
+    {"variant": 12, "values": {"k": 5, "reads": ["CCAGAGG", "CAGAGGC", "GGCATGC", "AGGCATG"]}}
+  ]
+}
